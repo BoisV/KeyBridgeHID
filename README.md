@@ -41,7 +41,9 @@
 
 ```sh
 mkdir -p 'build/KeyBridge HID.app/Contents/MacOS'
+mkdir -p 'build/KeyBridge HID.app/Contents/Resources'
 cp Info.plist 'build/KeyBridge HID.app/Contents/Info.plist'
+cp Resources/AppIcon.icns 'build/KeyBridge HID.app/Contents/Resources/'
 for arch in arm64 x86_64; do
   xcrun swiftc -swift-version 5 -parse-as-library -O -target "$arch-apple-macosx13.0" Sources/*.swift -o "build/KeyBridgeHID-$arch"
 done
